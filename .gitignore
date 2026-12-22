@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# Code du jeu décompilé et binaires d'autres mods : ne pas redistribuer
+/ref/
+/dl/
