@@ -1,4 +1,14 @@
 {
   "Burin_Tool": "Burin de récupération",
-  "Burin_ToolDesc": "Il détache des carcasses les éclats qu'on croyait perdus. Rien ne se jette, tout se reprend.<br><br>Frapper un ennemi peut faire jaillir une poignée d'éclats de carapace."
+  "Burin_ToolDesc": "Il détache des carcasses les éclats qu'on croyait perdus. Rien ne se jette, tout se reprend.<br><br>Frapper un ennemi peut faire jaillir une poignée d'éclats de carapace.",
+  "Architect_Quest_Start": "Mes ateliers se vident. Un outil ici, une pièce là, comme si le métal s'effaçait de lui-même.<page>Je ne sais pas où il a filé. Cherche quelqu'un dont les mains savent encore forger, et rapporte-m'en d'autres.",
+  "Architect_Note_Dead": "Encore un vide sur l'établi. Un outil, puis un autre, et ma panoplie n'est plus complète. Je déteste ça.<page>À commander, dès que possible : un nouveau lot, auprès de quelqu'un dont les mains savent encore forger.",
+  "Architect_Quest_End": "Mes outils... Tous là, rangés comme il se doit.<page>Attends. Celui-ci n'est pas à moi. Il n'a pas sa place dans ma panoplie. Il ne me sert à rien, garde-le.",
+  "Architect_Bench_End": "Chaque outil retrouve son empreinte sur l'établi.<page>Il en reste un, sans place à lui.",
+  "Forge_Quest": "L'Architecte qui perd ses outils ? Ça ne lui ressemble pas du tout. Elle qui range chaque pièce à sa place, c'est presque inquiétant.<page>Mais ne t'en fais pas, j'ai toujours des pièces de rechange qui dorment au fond de la forge. Va voir mon assistant, là, à côté. Il sait où je range tout.",
+  "Assistant_Quest": "Des pièces de rechange ? Bien sûr que j'en ai, elles sont juste... Attends. Elles sont plus là ? Il me manque des outils, moi aussi !<page>Ce sont ces pilleurs, j'en mettrais ma main au feu. Va dénicher les outils dans leur repaire.",
+  "Grindle_Quest_Before": "Un fouineur qui dépouille les vieilles carcasses ? Oh, je vois très bien de qui tu parles.<page>Mais ma mémoire, tu sais... Depuis que j'ai perdu quelques chapelets, plus rien ne tient là-dedans.",
+  "Grindle_Quest_Pay": "Rafraîchir la mémoire de Grindle ?",
+  "Grindle_Quest_After": "Voilà, ça me revient ! Un petit pilleur, bien trop curieux.<page>Il traîne dans l'antre, là où dort la vieille carcasse. Il y fouille depuis des jours.",
+  "Stolen_Tools": "Panoplie volée"
 }

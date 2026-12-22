@@ -1,4 +1,14 @@
 {
   "Burin_Tool": "Salvage Chisel",
-  "Burin_ToolDesc": "It pries loose shell shards thought lost. Nothing is thrown away, everything is taken back.<br><br>Striking an enemy may spray a handful of shards."
+  "Burin_ToolDesc": "It pries loose shell shards thought lost. Nothing is thrown away, everything is taken back.<br><br>Striking an enemy may spray a handful of shards.",
+  "Architect_Quest_Start": "My workshops are emptying. A tool here, a part there, as if the metal were fading away on its own.<page>I do not know where it has gone. Find someone whose hands still know how to forge, and bring me more.",
+  "Architect_Note_Dead": "Another gap on the workbench. One tool, then another, and my set is no longer complete. I hate this.<page>To order, as soon as possible: a new batch, from someone whose hands still know how to forge.",
+  "Architect_Quest_End": "My tools... All here, arranged as they should be.<page>Wait. This one is not mine. It has no place in my set. It is of no use to me, keep it.",
+  "Architect_Bench_End": "Each tool settles back into its mark on the workbench.<page>One remains, with no place of its own.",
+  "Forge_Quest": "The Architect, losing her tools? That is not like her at all. She keeps every part in its place, it is almost worrying.<page>But don't you fret, I always have spare parts sleeping at the back of the forge. Go and see my assistant, just over there. He knows where I keep everything.",
+  "Assistant_Quest": "Spare parts? Of course I have some, they're just... Wait. They're gone? I'm missing tools too!<page>It's those pilferers, I'd put my hand in the fire on it. Go and dig those tools out of their den.",
+  "Grindle_Quest_Before": "A snoop who strips old carcasses? Oh, I know exactly who you mean.<page>But my memory, you see... Ever since I lost a few rosaries, nothing stays in there.",
+  "Grindle_Quest_Pay": "Refresh Grindle's memory?",
+  "Grindle_Quest_After": "There, it's coming back to me! A little pilferer, far too curious.<page>He lurks in the den, where the old carcass sleeps. He has been digging through it for days.",
+  "Stolen_Tools": "Stolen Tools"
 }

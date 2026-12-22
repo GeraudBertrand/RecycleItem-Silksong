@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -6,6 +6,7 @@ using HarmonyLib;
 using Needleforge;
 using Needleforge.Data;
 using TeamCherry.Localization;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace RecycleItem;
@@ -19,10 +20,13 @@ public partial class Plugin : BaseUnityPlugin
     internal static ManualLogSource Log;
     internal static ToolData Tool;
     internal static ConfigEntry<float> Chance;
-    internal static ConfigEntry<int> MinShards, MaxShards, CapPerScene;
-    internal static ConfigEntry<bool> StartUnlocked;
-    static readonly Random Rng = new();
+    internal static ConfigEntry<int> MinShards, MaxShards, CapPerScene, PilfererHp, GrindlePrice;
+    internal static ConfigEntry<bool> StartUnlocked, DebugKeys;
+    static readonly System.Random Rng = new();
     static int grantedThisScene;
+
+    /// <summary>The cast matters: HeroController hides "transform" with a private field, unreadable at runtime.</summary>
+    internal static Transform Hero => HeroController.instance ? ((Component)HeroController.instance).transform : null;
 
     private void Awake()
     {
@@ -32,16 +36,32 @@ public partial class Plugin : BaseUnityPlugin
         MaxShards = Config.Bind("Drop", "MaxShards", 20, "Maximum shards per drop.");
         // shortcut: cap resets on scene change, not per fight; refine once the combat boundary is known.
         CapPerScene = Config.Bind("Drop", "CapPerScene", -1, "Max shards granted per scene (-1 = unlimited).");
-        StartUnlocked = Config.Bind("Testing", "UnlockedAtStart", true, "Tool is owned from the start (testing; the quest will replace this).");
+        StartUnlocked = Config.Bind("Testing", "UnlockedAtStart", false, "Tool is owned from the start, without doing the quest.");
+        DebugKeys = Config.Bind("Testing", "DebugKeys", true, "F9 spawns the pilferer next to the hero, F10 moves the quest to its next step.");
+        PilfererHp = Config.Bind("Quest", "PilfererHp", 900, "Health of the pilferer.");
+        GrindlePrice = Config.Bind("Quest", "GrindlePrice", 60, "Rosaries Grindle asks for.");
 
         Tool = NeedleforgePlugin.AddTool("Burin de recuperation", ToolItemType.Yellow,
             new LocalisedString { Key = "Burin_Tool", Sheet = $"Mods.{Id}" },
             new LocalisedString { Key = "Burin_ToolDesc", Sheet = $"Mods.{Id}" }, null);
         Tool.UnlockedAtStart = StartUnlocked.Value;
 
-        SceneManager.activeSceneChanged += (_, _) => grantedThisScene = 0;
+        SceneManager.activeSceneChanged += (_, scene) =>
+        {
+            grantedThisScene = 0;
+            StartCoroutine(Quest.OnScene(scene.name));
+        };
         new Harmony(Id).PatchAll();
         Logger.LogInfo($"{Name} {Version} loaded (chance={Chance.Value}, min={MinShards.Value}, max={MaxShards.Value}, cap={CapPerScene.Value})");
+    }
+
+    private void Update()
+    {
+        if (!DebugKeys.Value || !Hero) return;
+        if (UnityInput.Current.GetKeyDown(KeyCode.F9))
+            StartCoroutine(Pilferer.Spawn(Hero.position + new Vector3(4f * -Mathf.Sign(Hero.localScale.x), 1f)));
+        if (UnityInput.Current.GetKeyDown(KeyCode.F10))
+            Quest.Step = Quest.Step == QuestStep.Done ? QuestStep.NotStarted : Quest.Step + 1;
     }
 
     /// <summary>Called after a hero nail hit damaged an enemy.</summary>
