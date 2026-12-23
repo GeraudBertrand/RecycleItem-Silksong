@@ -25,4 +25,9 @@ foreach (QuestStep from in Enum.GetValues<QuestStep>())
 }
 Check(step == QuestStep.Done, $"quest ends at {step}");
 Check(QuestProgress.Parse(-1) == QuestStep.NotStarted && QuestProgress.Parse(99) == QuestStep.Done, "bad saved values");
+// Recolour: brown turns green, eyes, antennae and outline stay as they are.
+var (r, g, b) = Recolor.Pixel(106, 68, 50);
+Check(g > b && b > r, $"brown became {r},{g},{b}");
+foreach (var p in new (byte, byte, byte)[] { (255, 255, 255), (0, 0, 0), (190, 185, 172) })
+    Check(Recolor.Pixel(p.Item1, p.Item2, p.Item3) == p, $"{p} changed");
 Console.WriteLine($"OK mean={mean:F3}");

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace RecycleItem;
 
-/// <summary>The thief mini-boss, wearing Grindle's sprites. For now it lives, gets hit and dies, but does not attack.</summary>
+/// <summary>The thief mini-boss, wearing Grindle's sprites in verdigris. For now it lives, gets hit and dies, but does not attack.</summary>
 internal class Pilferer : MonoBehaviour
 {
     HealthManager health;
@@ -25,7 +25,10 @@ internal class Pilferer : MonoBehaviour
         go.transform.position = new Vector3(position.x, position.y, 0.006f);
 
         go.AddComponent<MeshFilter>();
-        go.AddComponent<MeshRenderer>();
+        // On this renderer only, so Grindle keeps his colours. SpriteFlash adds to this block, it does not replace it.
+        var look = new MaterialPropertyBlock();
+        look.SetTexture("_MainTex", GameAssets.PilfererAtlas);
+        go.AddComponent<MeshRenderer>().SetPropertyBlock(look);
         var firstFrame = GameAssets.Grindle.GetClipByName("Idle").frames[0];
         go.AddComponent<tk2dSprite>().SetSprite(firstFrame.spriteCollection, firstFrame.spriteId);
         go.AddComponent<tk2dSpriteAnimator>().Library = GameAssets.Grindle;

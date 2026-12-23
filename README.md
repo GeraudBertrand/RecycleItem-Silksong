@@ -2,7 +2,7 @@
 
 Ajoute le **Burin de récupération**, un outil jaune : frapper un ennemi peut faire jaillir des éclats de carapace.
 
-L'outil se gagne par une quête (en test) : l'Architecte, la fille de la forge, son assistant, Grindle, puis un pilleur à battre là où est tombé le grand golem, et retour à l'Architecte. Pour l'instant le pilleur vit, encaisse et meurt, mais n'attaque pas.
+L'outil se gagne par une quête (en test) : l'Architecte, la fille de la forge, son assistant, Grindle, puis un pilleur à battre là où est tombé le grand golem, et retour à l'Architecte. Le pilleur reprend les sprites de Grindle, recolorés en vert-de-gris. Pour l'instant il vit, encaisse et meurt, mais n'attaque pas.
 
 ## Installer
 1. Installer [BepInExPack Silksong](https://thunderstore.io/c/hollow-knight-silksong/), Needleforge, FsmUtil, I18N et SilksongPrepatcher.

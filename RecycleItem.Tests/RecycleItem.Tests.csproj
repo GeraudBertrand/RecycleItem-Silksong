@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><Nullable>disable</Nullable></PropertyGroup>
-  <ItemGroup><Compile Include="..\RecycleItem\Roll.cs;..\RecycleItem\QuestProgress.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="..\RecycleItem\Roll.cs;..\RecycleItem\QuestProgress.cs;..\RecycleItem\Recolor.cs" /></ItemGroup>
 </Project>

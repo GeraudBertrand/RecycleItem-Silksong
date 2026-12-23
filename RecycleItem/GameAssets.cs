@@ -24,6 +24,8 @@ internal static class GameAssets
     };
 
     internal static tk2dSpriteAnimation Grindle { get; private set; }
+    /// <summary>Recoloured copy of Grindle's atlas: the original stays untouched for Grindle himself.</summary>
+    internal static Texture2D PilfererAtlas { get; private set; }
     internal static EnemyHitEffectsProfile HitProfile { get; private set; }
     internal static GameObject SlashImpact { get; private set; }
 
@@ -63,6 +65,31 @@ internal static class GameAssets
             else if (name.StartsWith("thief"))
                 Grindle = bundle.LoadAsset<GameObject>("Assets/Animations/Hornet NPCs/Thief Anim.prefab")?.GetComponent<tk2dSpriteAnimation>();
         }
+        if (Grindle) PilfererAtlas = RecolorAtlas(Grindle.GetClipByName("Idle").frames[0].spriteCollection.textures[0]);
         Plugin.Log.LogInfo($"Assets loaded: Grindle={(bool)Grindle}, hit profile={(bool)HitProfile}, slash={(bool)SlashImpact}");
+    }
+
+    static Texture2D RecolorAtlas(Texture source)
+    {
+        // The game's texture is not readable by the CPU: go through the GPU.
+        var temp = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var previous = RenderTexture.active;
+        Graphics.Blit(source, temp);
+        RenderTexture.active = temp;
+        var copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false) { filterMode = source.filterMode, wrapMode = source.wrapMode };
+        copy.ReadPixels(new Rect(0, 0, source.width, source.height), 0, 0);
+        RenderTexture.active = previous;
+        RenderTexture.ReleaseTemporary(temp);
+
+        var pixels = copy.GetPixels32();
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            var p = pixels[i];
+            (p.r, p.g, p.b) = Recolor.Pixel(p.r, p.g, p.b);
+            pixels[i] = p;
+        }
+        copy.SetPixels32(pixels);
+        copy.Apply(false, true);
+        return copy;
     }
 }
